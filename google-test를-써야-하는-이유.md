@@ -21,3 +21,6 @@ Simple things are easy in Google Test, while hard things are possible: in additi
 * teach Google Test how to print your types,
 * define your own testing macros or utilities and verify them using Google Test's Service Provider Interface, and
 * reflect on the test cases or change the test output format by intercepting the test events.
+
+See also  
+[[google test 사용법]]
