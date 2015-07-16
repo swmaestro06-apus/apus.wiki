@@ -53,15 +53,15 @@ $ make
 make에 의해서 실행된 커맨드들은 다음과 같습니다.  
 
 1. 실제 작성한 코드를 컴파일하여 오브젝트 파일 생성  
-$ g++ -isystem ${GTEST_DIR}/include -g -Wall -Wextra -pthread -c ../samples/sample1.cc
+`$ g++ -isystem ${GTEST_DIR}/include -g -Wall -Wextra -pthread -c ../samples/sample1.cc`
 2. 테스트 코드를 컴파일하여 오브젝트 파일 생성  
-$ g++ -isystem ../include -g -Wall -Wextra -pthread -c ../samples/sample1_unittest.cc
+`$ g++ -isystem ../include -g -Wall -Wextra -pthread -c ../samples/sample1_unittest.cc`
 3. gtest-all.cc 과 gtest_main.cc 파일을 컴파일하여 오브젝트 파일 생성  
-$ g++ -isystem ../include -I.. -g -Wall -Wextra -pthread -c ../src/gtest-all.cc
-$ g++ -isystem ../include -I.. -g -Wall -Wextra -pthread -c ../src/gtest_main.cc
+`$ g++ -isystem ../include -I.. -g -Wall -Wextra -pthread -c ../src/gtest-all.cc`
+`$ g++ -isystem ../include -I.. -g -Wall -Wextra -pthread -c ../src/gtest_main.cc`
 4. gtest-all.cc 파일과 gtest_main.cc의 오브젝트파일로 정적 라이브러리를 만듬.  
-$ ar rv gtest_main.a gtest-all.o gtest_main.o
+`$ ar rv gtest_main.a gtest-all.o gtest_main.o`
 5. 만든 정적라이브러리와 1,2단계에서 생성한 오브젝트 파일로 최종 테스트 실행 파일을 만들어냄.  
-$ g++ -isystem ../include -g -Wall -Wextra -pthread -lpthread sample1.o \ 
-sample1_unittest.o gtest_main.a -o sample1_unittest
+`$ g++ -isystem ../include -g -Wall -Wextra -pthread -lpthread sample1.o \ `
+`sample1_unittest.o gtest_main.a -o sample1_unittest`
 
