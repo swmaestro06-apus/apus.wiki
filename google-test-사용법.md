@@ -63,3 +63,4 @@ make에 의해서 실행된 커맨드들은 다음과 같습니다.
 `$ ar rv gtest_main.a gtest-all.o gtest_main.o`  
 5. 만든 정적라이브러리와 1,2단계에서 생성한 오브젝트 파일로 최종 테스트 실행 파일을 만들어냄.  
 `$ g++ -lgtest -g -pthread sample1.o sample1_unittest.o gtest_main.a -o sample1_unittest`  
+※ 어차피 여기서 3,4단계는 미리 해놓고 정적 라이브러리인 gtest_main.a 파일만 따로 복사해놓고 사용하는 것이 더 좋다.  
