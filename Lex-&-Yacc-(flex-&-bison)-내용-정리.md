@@ -15,7 +15,6 @@ Grammar rules
 
 Epilogue
 ```
-세션별로 들어가는 내용
 
 ###Prolouge section
   프롤로그 섹션은 함수정의와 매크로함수, grammar rules에서 사용될 변수들을 정의한다.
@@ -40,6 +39,7 @@ Epilogue
 terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration을 살펴보면,
 
 * %union
+
 유니온은 sementic value를 위한 데이터 공용체. C에서 union과 동일.
 
     ex)
@@ -56,11 +56,15 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 ```
 
 * %require
+
 `%require "version"`
+
 "version" 표기된 bison버전으로 문법을 진행한다. 요구에 맞는 버전 없을시 에러와 함꼐 종료.
 
 * %token
+
 `%token name`
+
 가장 기본적인 토큰을 선언하는 방식. yylex()에 자동으로 토큰 code번호 #define형태로 생성해준다.
 
     ex)
@@ -70,6 +74,7 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 ```
 
 * %left, %right, %nonassoc
+
 `%left, %right, %nonassoc  symbols.. || <type> symbolls..`
 
 left와 right는 결합방향을 정의.
@@ -86,12 +91,14 @@ left와 right는 결합방향을 정의.
 또한 +나 -, *, /는 왼쪽으로 결합법칙을 가지고, 대입연산자 =는 우측으로 결합법칙을 따른다.
 
 * %type
+
 `%type <type> nonterminal...`
 
 %union에서 value types를 정의했을 때는 반드시 type에 명시해줘야 함.
 
 * 그 외...
-이 외에도 다양한 Declaration이 존재. 
+이 외에도 다양한 Declaration이 존재.
+
 http://www.gnu.org/software/bison/manual/html_node/Declarations.html#Declarations
 에서 더많은 선언문 참조.
 
