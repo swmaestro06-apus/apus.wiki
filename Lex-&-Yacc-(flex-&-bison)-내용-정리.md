@@ -96,10 +96,14 @@ Grammar 규칙으로는,
 
 * Rules Syntax
 Bison은 다음과 같은 일반적인 형태의 문법 규칙을 가진다.
+
 `result : components ... ;`
+
 result는 규칙을 정의하는 비종단 심볼이다. components는 종단심볼과 비존단 심볼을 모두 포함한다.
 이때 symantics룰에 부합한다면, action을 취할 수 있다. action은
+
 `{ C statements }`
+
 와 같이 C로 구성된 명령을 수행한다.
 
 만약 reuslt가 다수의 규칙을 따른다면, 수직바 '|' 를 통해 표시한다.
