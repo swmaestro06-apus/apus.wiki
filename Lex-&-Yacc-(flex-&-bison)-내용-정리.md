@@ -57,14 +57,12 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 
 * %require
 
-`%require "version"`
-
-"version" 표기된 bison버전으로 문법을 진행한다. 요구에 맞는 버전 없을시 에러와 함꼐 종료.
+`%require "version"` - 
+"version" 표기된 bison버전으로 문법을 진행한다. 요구에 맞는 버전 없을시 에러와 함께 종료.
 
 * %token
 
-`%token name`
-
+`%token name` - 
 가장 기본적인 토큰을 선언하는 방식. yylex()에 자동으로 토큰 code번호 #define형태로 생성해준다.
 
     ex)
@@ -75,8 +73,7 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 
 * %left, %right, %nonassoc
 
-`%left, %right, %nonassoc  symbols.. || <type> symbolls..`
-
+`%left, %right, %nonassoc  symbols.. || <type> symbolls..` - 
 left와 right는 결합방향을 정의.
 %nonassoc는 결합법칙적용 안됨. 
 
@@ -92,8 +89,7 @@ left와 right는 결합방향을 정의.
 
 * %type
 
-`%type <type> nonterminal...`
-
+`%type <type> nonterminal...` - 
 %union에서 value types를 정의했을 때는 반드시 type에 명시해줘야 함.
 
 * 그 외...
