@@ -94,7 +94,7 @@ http://www.gnu.org/software/bison/manual/html_node/Declarations.html#Declaration
 하나이상의 Bison문법 규칙이 존재. 첫번째 %% 이후에 시작되며 하나이상의 문법이 필수. 
 Grammar 규칙으로는,
 
-*Rules Syntax
+* Rules Syntax
 Bison은 다음과 같은 일반적인 형태의 문법 규칙을 가진다.
 `result : components ... ;`
 result는 규칙을 정의하는 비종단 심볼이다. components는 종단심볼과 비존단 심볼을 모두 포함한다.
@@ -112,7 +112,7 @@ result:
   ;
 ```
 
-*Recursive rules
+* Recursive rules
 비종단 심볼로부터 시작해 위에서 아래로 분리하는 Top-Down Approach방식으로 수행된다. 이때 자기자신이 grammar요소
 에 하나씩 포함되어있는 경우를 Recursive하다고 한다. 
     ex)
