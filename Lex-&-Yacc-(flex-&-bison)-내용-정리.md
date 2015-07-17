@@ -61,6 +61,7 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 * %token
 `%token name`
 가장 기본적인 토큰을 선언하는 방식. yylex()에 자동으로 토큰 code번호 #define형태로 생성해준다.
+
     ex)
 ```c++
 %token arrow "=>" /* string형태의 토큰을 선언 */
@@ -71,6 +72,7 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 `%left, %right, %nonassoc  symbols.. || <type> symbolls..`
 left와 right는 결합방향을 정의.
 %nonassoc는 결합법칙적용 안됨. 
+
     ex)
 ```c++
 %left  '+' '-'
@@ -107,6 +109,7 @@ result는 규칙을 정의하는 비종단 심볼이다. components는 종단심
 와 같이 C로 구성된 명령을 수행한다.
 
 만약 reuslt가 다수의 규칙을 따른다면, 수직바 '|' 를 통해 표시한다.
+
     ex)
 ```c++
 result:
@@ -119,6 +122,7 @@ result:
 * Recursive rules
 비종단 심볼로부터 시작해 위에서 아래로 분리하는 Top-Down Approach방식으로 수행된다. 이때 자기자신이 grammar요소
 에 하나씩 포함되어있는 경우를 Recursive하다고 한다. 
+
     ex)
 ```c++
 -left recursion
@@ -146,6 +150,7 @@ C언어의 함수로 미리 정의된 함수는 아래와 같이 다양하게 �
 yyparse가 하는 역할은 token을 읽고, actions를 실행시키고, 파일의 끝을 만나거나 syntex error발생할때 return시켜준다.
 yyparse함수는 int형으로 반환되며, 만약 에러없이 값이 잘 반환되었다면 0으로 리턴된다.
 만약 syntax에러의 경우에는 1을 반환하고 메모리문제의 에러가 발생했을 시 2를 반환한다.
+
     ex)
 ```c++
 main() {
@@ -160,6 +165,7 @@ yylex는 lexical analyzer 함수이다. yylex의 역할은 input stream으로 �
 
 ※ yyparse가 yylex()함수 사용하는 방식
 yylex는 #define형태로 생성된 Bison Declaration들의 토큰 코드번호를 반환하고, 0이나 음수는 파일의 끝을 의미한다. (lex에 의해 만들어진 lexer의 시작은 yylex()라는 함수를 호출하면서 시작한다. 특정 패턴이 토큰에 매치했을 때 실행되는 c코드는 yylex()의 결과값을 호출함수에 리턴하는 return문을 포함 할 수 있다.
+
     ex)
 ```c++
     lex_rules1 {return ADD;} /* bison에서 정의한 ADD의 토큰 코드번호를 반환 */
@@ -168,6 +174,7 @@ yylex는 #define형태로 생성된 Bison Declaration들의 토큰 코드번호�
 
 3. yyerror()
 yyerror는 토큰을 읽어들일 때 syntax error를 발견해낸다. syntax error가 발생하면 yyparse에 의해서 에러발생한 토큰을 넘겨받으면서 yyerror가 호출된다.
+
     ex)
 ```c++
 void yyerror (char const *s) {
@@ -187,6 +194,7 @@ lex프로그램은 크게 세부분으로 구분된다.
   * Define section
   * Rules section
   * User subroutine section
+
     ex)
 ```c++
 %{
