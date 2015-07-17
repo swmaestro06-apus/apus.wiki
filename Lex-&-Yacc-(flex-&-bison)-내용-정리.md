@@ -40,6 +40,7 @@ Bison문법은 4개의 세션으로 나뉜다.
 terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration을 살펴보면,
 * %union
 유니온은 sementic value를 위한 데이터 공용체. C에서 union과 동일.
+
   ex)
 ```c++
 %{
