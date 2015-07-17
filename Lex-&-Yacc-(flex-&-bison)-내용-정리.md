@@ -3,17 +3,17 @@
 ###Bison 문법의 구조
 Bison문법은 4개의 세션으로 나뉜다.
 ```c++
-	%{
-	  Prologue
-	%}
+%{
+  Prologue
+%}
 
-	Bison declarations
+Bison declarations
 
-	%%
-	Grammar rules
-	%%
+%%
+Grammar rules
+%%
 
-	Epilogue
+Epilogue
 ```
 세션별로 들어가는 내용
 
@@ -22,26 +22,27 @@ Bison문법은 4개의 세션으로 나뉜다.
   c언어 정의는 %{ %}를 통해 yyparse정의에 앞서서 #include와 같은 헤더파일을 정의할 수 있다.
   만약 c 명세가 필요없다면 생략할 수 있다.
 
-  ex)
+    ex)
 ```c++
-  %{
-    #include <stdio.h>
-    #define _BISON
-  %}
+%{
+  #include <stdio.h>
+  #define _BISON
+%}
 
-  %{
-    void printf_val (FILE *, int);
-  %}
+%{
+  void printf_val (FILE *, int);
+%}
 
-  ...
+...
 ```
 
 ###Bison Declarations section
 terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration을 살펴보면,
+
 * %union
 유니온은 sementic value를 위한 데이터 공용체. C에서 union과 동일.
 
-  ex)
+    ex)
 ```c++
 %{
   #include <stdio.h> 
@@ -70,6 +71,7 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 
 * %left, %right, %nonassoc
 `%left, %right, %nonassoc  symbols.. || <type> symbolls..`
+
 left와 right는 결합방향을 정의.
 %nonassoc는 결합법칙적용 안됨. 
 
@@ -85,6 +87,7 @@ left와 right는 결합방향을 정의.
 
 * %type
 `%type <type> nonterminal...`
+
 %union에서 value types를 정의했을 때는 반드시 type에 명시해줘야 함.
 
 * 그 외...
@@ -146,7 +149,9 @@ Bison parser는 'yy'나 'YY'로 시작되는 매크로, 식별자를 가진다. 
 ###C-language Interface
 C언어의 함수로 미리 정의된 함수는 아래와 같이 다양하게 있다. 주요한 함수를 먼저 설명하면,
 1. Parser Function으로 yyparse로 선언된 함수가 있다.
+
 `Function int yyparse(void)`
+
 yyparse가 하는 역할은 token을 읽고, actions를 실행시키고, 파일의 끝을 만나거나 syntex error발생할때 return시켜준다.
 yyparse함수는 int형으로 반환되며, 만약 에러없이 값이 잘 반환되었다면 0으로 리턴된다.
 만약 syntax에러의 경우에는 1을 반환하고 메모리문제의 에러가 발생했을 시 2를 반환한다.
@@ -218,7 +223,7 @@ User subroutine
 C코드는 생성된 C 파일에 그대로 복사된다. 규칙절의 처음 부분에 존재하는 행들은 생성되는 yacc() 함수의 처음 부분에 놓이며, 반드시 패턴과 관련된 코드 및 스캐너에 대한 초기화 코드에서 사용되는 변수들의 선언을 담고 있어야 한다. 
 다른 부분에 있는 C 코드는 생성되는 C 파일에 임의의 위치로 복사되며 주석만을 담아야 한다(이방법으로 규칙절에서 동작코드 바깥 부분에 주석을 붙일 수있다). 
 패턴행은 패턴을 담고 있으며, 각 패턴 뒤에는 약간의 공백과 패턴이 매치했을 때 실행될 C 코드가 존재한다. 
-만약 C 코드가 한 문장 이상이어서 여러행으로 이루어 진다면 반드시 '중괄호({ })' 안에 담아야 한다.
+만약 C 코드가 한 문장 이상이어서 여러행으로 이루어 진다면 반드시 `중괄호({ })` 안에 담아야 한다.
 
 규칙절의 구성은
 ```c++
@@ -231,7 +236,9 @@ C코드는 생성된 C 파일에 그대로 복사된다. 규칙절의 처음 부
 ```
 이런식으로 구성된다.
 하나의 예를 들면,
+
 `[\t ]+ ;`
+
 에서 [\t ]가 어휘 규칙이 되고, 중간에 공백이 들어간다. 마지막으로 ; 부분이 c코드이다.
 예시의 코드는 공백이 입력으로 들어오면 아무런 action을 취하지 않겠다는 뜻이다.
 
