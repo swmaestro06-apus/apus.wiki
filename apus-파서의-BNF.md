@@ -6,5 +6,5 @@ data-declartion -> union-declaration | struct-declaration
 union-declaration -> "union" ID { local-declaration-list }  
 struct-declaration -> "struct" ID { local-declaration-list }  
 local-declaration-list -> local-declaration local-declaration-list | local-declaration  
-local-declaration -> type-specifier ID | type-specifier [ num ] ID
+local-declaration -> type-specifier ID | type-specifier [ num ] ID  
 type-specifier -> u8 | u16 | u32 | u64 | s8 | s16 | s32 | s64 | ... (더 채워야 함)  
