@@ -44,15 +44,10 @@ terminal, nonterminal 심볼에 대한 정의를 포함. 몇가지 Declaration�
 
     ex)
 ```c++
-%{
-  #include <stdio.h> 
-  #define _BISON
-%}
-
-%{
-  void printf_val (FILE *, int);
-%}
-...
+%union {
+  double val;
+  symrec *tptr;
+}
 ```
 
 * %require
@@ -255,7 +250,7 @@ C코드는 생성된 C 파일에 그대로 복사된다. 규칙절의 처음 부
 ###Lex의 정규 표현식
 정규식은 메타언어를 사용한 패턴의 description을 말한다. lex에서 특별한 의미를 지니는 기호들을 표시하면,
 ```c++
-     문자        /                                          의미
+     문자         /                                          의미
 A-Z, 0-9, a-z    / 패턴의 일부를 구성하는 문자와 숫자. 
 .                / \n을 제외한 어느 문자와도 일치. 
 -                / 범위를 표시할 때 사용. 예: A-Z은 문자 A부터 Z까지를 의미. 
