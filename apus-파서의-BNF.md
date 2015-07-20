@@ -51,8 +51,10 @@ for [expr]; [expr]; [expr] {
 	continue
 }
 
+# 강제 탈출 명령
 exit [expr]
 
-true !false
-false 0
+# 기본 제공 리터럴들
+true -> !false
+false -> 0
 ```
