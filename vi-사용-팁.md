@@ -20,5 +20,5 @@ set expandtab // change tap to space
 
 # vim 팁
 ## 자동완성
-`ctrl + M`
+`ctrl + N`
 을 누르면 현재 context에서의 키워드를 자동완성해줌
