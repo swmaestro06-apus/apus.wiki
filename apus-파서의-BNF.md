@@ -9,3 +9,50 @@ local-declaration-list -> local-declaration local-declaration-list | local-decla
 local-declaration -> type-specifier ID | type-specifier [ num ] ID  
 type-specifier -> u8 | u16 | u32 | u64 | s8 | s16 | s32 | s64 | f32 | f64 | c8 | c16 | c32 | str8 | str16 | str32  
 ... (더 채워야 함)  
+
+
+###Example
+```
+# 주석은 '#'으로 시작해서, 개행문자가 나올때 까지 지속된다. '\n'
+
+#### ...... ...... ...... ...... ...... ...  . ......
+#### .      .    . .  . . .  . . ...    . .  .    .
+#### ...... ...... .    . .  . . ...... . ....    .
+
+# 타입 선언은 아래와 같이, 세미콜론은 따로 없다. 
+struct ELFHeader {
+	u8 integer
+}
+
+# 외부 파일 추가
+include 'ELFHeader'
+
+# 변수 선언
+var ELFHeader h
+
+# 함수 호출
+read(h)
+
+# 간단한 if else 문
+if h.version == 7 {
+	print(h)
+	write(h)
+}
+else if expr {
+	# do sth	
+}
+else {
+	abort()
+}
+
+# 반복
+for [expr]; [expr]; [expr] {
+	break
+	continue
+}
+
+exit [expr]
+
+true !false
+false 0
+```
