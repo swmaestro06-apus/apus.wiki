@@ -6,12 +6,13 @@
 
 
 # .vimrc 파일
+```
 set nu        // number line 표현
 set ci        // c indent style
 set ai        // auto indent style
 set ts=4      // tap space = 4
 set expandtab // change tap to space
-
+```
 
 # .vim과 같이 사용하면 좋을 프로그램들
 ## ctags
@@ -19,5 +20,5 @@ set expandtab // change tap to space
 
 # vim 팁
 ## 자동완성
-ctrl + M
+`ctrl + M`
 을 누르면 현재 context에서의 키워드를 자동완성해줌
