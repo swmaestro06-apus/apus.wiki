@@ -61,7 +61,6 @@ false -> 0
 
 ### 진행상황
 program :
-
     declaration_list
     ;
 
