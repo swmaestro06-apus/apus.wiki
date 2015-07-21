@@ -88,7 +88,7 @@ g++ -lgtest -I${GTEST_DIR} -g -pthread -c ${GTEST_DIR}/src/gtest_main.cc
 ar rv gtest_main.a gtest-all.o gtest_main.o
 g++ -lgtest -pthread -g ${ARGUMENT}.o ${ARGUMENT}_unittest.o gtest_main.a -o ${ARGUMENT}_unittest
 ```
-아래 쉘 스크립트 파일이름을 test.sh로 만들고, 인자로 sample1을 입력하면, 쉽게 사용할 수 있습니다.  
+쉘 스크립트 파일이름을 test.sh로 만들고, 인자로 sample1을 입력하면, 다음과 같이 쉽게 사용할 수 있습니다.  
 ```
 sh test.sh sample1
 ```
