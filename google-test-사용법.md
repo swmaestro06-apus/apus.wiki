@@ -18,22 +18,14 @@ package (as described below):
 `$ make  `  
 
 3. 환경변수 설정 (GTEST_DIR이 gtest-1.7.0 폴더를 가리키도록 적당히 사용할 것)  
-`$ export GTEST_DIR=$(pwd)`
+`$ export GTEST_DIR=$(pwd)`  
+($HOME/.bashrc 파일 등에 환경변수로 등록을 해놓으면 편리함)
 
-4. test 코드 작성 후 빌드한다.  
-`$ g++ -isystem ${GTEST_DIR}/include -pthread -I${GTEST_DIR} -c ${GTEST_DIR}/src/gtest-all.cc  `  
-(-c 옵션의 아규먼트에 원하는 테스트 코드를 입력하면 됩니다.)  
-`$ ar -rv libgtest.a gtest-all.o`  
-(gtest-all.o는 앞과정에서 생성된 오브젝트 파일을 가리킴)
-
-5. 생성된 libgtest.a 폴더를 lib폴더에 옮긴다.  
-`$ mv libgtest.a lib  `  
-
-6. 만들어진 라이브러리와 헤더파일을 시스템에 설치한다.  
+4. 만들어진 라이브러리와 헤더파일을 시스템에 설치한다.  
 `$ sudo cp -a include/gtest /usr/include  `  
 `$ sudo cp -a lib/.libs/* /usr/lib/ `     
 
-7. 링커의 캐쉬를 업데이트하고, GNU 링커가 추가된 라이브러리를 제대로 인식하는지 체크해봅니다.  
+5. 링커의 캐쉬를 업데이트하고, GNU 링커가 추가된 라이브러리를 제대로 인식하는지 체크해봅니다.  
 `$ sudo ldconfig -v | grep gtest  `  
 이 때 아래의 결과를 볼 수 있을 것입니다. (그렇지 않은 경우 제대로 수행하지 못한 것)  
 `libgtest.so.0 -> libgtest.so.0.0.0  `  
