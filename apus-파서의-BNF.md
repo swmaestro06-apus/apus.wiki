@@ -63,119 +63,86 @@ false -> 0
 program :
 
     declaration_list
-
     ;
 
 declaration_list : 
 
     declaration
-
     | declaration declaration_list
-
     ;
 
 declaration : 
 
     data_declaration
-
     | action_declaration
-
     ;
 
 data_declaration :
 
     VAR union_declaration
-
     | VAR struct_declaration
-
     | VAR type_declaration
-
     | CR
-
     ;
 
 type_declaration :
 
     type_specifier ID
-
     | type_specifier ID ‘=‘ expression
-
     | type_specifier array
-
     ;
 
 array :
 
     ‘[‘ expression ‘]’ ID
-
     | ‘[‘ expression ‘]’ ID ‘=‘ arry_expression(..?)
-
     ;
 
 expression :
 
     INT_LITERAL
-
     ;
 
 union_declaration :
 
     UNION ID ‘{‘ local_declaration_list ‘}’
-
     | UNION ID CR ‘{‘ local_declaration_list ‘}’
-
     ;
 
 struct_declaration :
 
     STRUCT ID ‘{‘ local_declaration_list ‘}’
-
     | STRUCT ID CR ‘{‘ local_declaration_list ‘}’
-
     ;
 
 local_declaration_list :
 
     local_declaration
-
     | local_declaration local_declaration_list
-
     ;
 
 local_declaration :
 
     local_type_declaration
-
     | CR
-
     ;
 
 local_type_declaration :
 
     type_specifier ID
-
     | type_specifier ID ‘=‘ expression
-
     | type_specifier array
-
     ;
 
 type_specifier :
 
     U8 | U16 | U32 | U64
-
     | S8 | S16 | S32 | S64
-
     | F32 | F64
-
     | C8 | C16 | C32
-
     | STR8 | STR16 | STR32
-
     ;
 
 
-
 action_declaration : 
-
     nothing    ;
