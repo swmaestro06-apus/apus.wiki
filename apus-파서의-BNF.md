@@ -25,8 +25,12 @@ declaration_list :
 declaration : 
 
     data_declaration
-    | action_declaration
+    | action_declaration_list
     ;
+
+action_declaration_list :
+    action_declaration
+    | action_declaration action_declaration_list
 
 data_declaration :
 
@@ -94,18 +98,53 @@ type_specifier :
     | STR8 | STR16 | STR32
     ;
 
-
 action_declaration : 
 
-    | if_statement
-    | for_statement
-    | expression_statement
-    | assignment_statement
-    | break_statement
-    | continue_statement
-    | return_statement
-    | exit_statement
-    | block_statement
+    | if_stmt
+    | for_stmt
+    | expression_stmt
+    | assignment_stmt
+    | break_stmt
+    | continue_stmt
+    | return_stmt
+    | exit_stmt
+    | block_stmt
+    ;
+
+if_stmt :
+
+    | IF expression block_stmt
+    | IF expression block_stmt ELSE action_declaration
+    ;
+
+for_stmt :
+
+    | FOR expression SEMICOLON expression SEMICOLON expression block_stmt
+    ;
+
+exit_stmt :
+
+    | EXIT expression
+    ;
+
+break_stmt :
+
+    | BREAK
+    ;
+
+continue_stmt :
+
+    | CONTINUE
+    ;
+
+return_stmt :
+
+    | RETURN expression
+    ;
+
+block_stmt :
+
+    | LP action_declearation_list RP
     ;
 
 ##Example
