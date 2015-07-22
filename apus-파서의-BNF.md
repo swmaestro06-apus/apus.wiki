@@ -96,7 +96,17 @@ type_specifier :
 
 
 action_declaration : 
-    nothing    ;
+
+    | if_statement
+    | for_statement
+    | expression_statement
+    | assignment_statement
+    | break_statement
+    | continue_statement
+    | return_statement
+    | exit_statement
+    | block_statement
+    ;
 
 ##Example
 ```
