@@ -119,7 +119,7 @@ if_stmt :
 
 for_stmt :
 
-    | FOR expression SEMICOLON expression SEMICOLON expression block_stmt
+    | FOR expression ';' expression ';' expression block_stmt
     ;
 
 exit_stmt :
@@ -144,7 +144,7 @@ return_stmt :
 
 block_stmt :
 
-    | LP action_declearation_list RP
+    | '{' action_declearation_list '}'
     ;
 
 ##Example
