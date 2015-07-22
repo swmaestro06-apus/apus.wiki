@@ -114,7 +114,7 @@ action_declaration :
 if_stmt :
 
     | IF expression block_stmt
-    | IF expression block_stmt else action_declaration_list
+    | IF expression block_stmt ELSE action_declaration_list
     ;
 
 for_stmt :
