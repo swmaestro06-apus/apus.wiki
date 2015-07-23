@@ -100,7 +100,7 @@ type_specifier :
 
 action_declaration : 
 
-    | if_stmt
+    if_stmt
     | for_stmt
     | expression_stmt
     | assignment_stmt
@@ -113,38 +113,48 @@ action_declaration :
 
 if_stmt :
 
-    | IF expression block_stmt
+    IF expression block_stmt
     | IF expression block_stmt ELSE action_declaration
     ;
 
 for_stmt :
 
-    | FOR expression ';' expression ';' expression block_stmt
+    FOR expression ';' expression ';' expression block_stmt
+    ;
+
+expression_stmt :
+
+    expression
+    ;
+
+assignment_stmt :
+
+    left_expression '=' expression
     ;
 
 exit_stmt :
 
-    | EXIT expression
+    EXIT expression
     ;
 
 break_stmt :
 
-    | BREAK
+    BREAK
     ;
 
 continue_stmt :
 
-    | CONTINUE
+    CONTINUE
     ;
 
 return_stmt :
 
-    | RETURN expression
+    RETURN expression
     ;
 
 block_stmt :
 
-    | '{' action_declearation_list '}'
+    '{' action_declearation_list '}'
     ;
 
 ##Example
