@@ -10,7 +10,7 @@ struct, union, array
 타입 선언, 변수 선언, 함수 선언/정의
 
 ## 문장
-if, for, expression, break, continue, return, exit
+if, for, assign, expression, break, continue, return, exit
 
 ## 표현식
 assignment, function call, 사칙연산, 비트연산, 논리연산
