@@ -371,6 +371,7 @@ int yywrap(void) {
 }
 %}
 %%
+// 다양한 수식 기호들 문법 정의
 "+"  { return ADD; }
 "-"  { return SUB; }
 "*"  { return MUL; }
@@ -379,14 +380,15 @@ int yywrap(void) {
 ")"  { return CLOSE; }
 "\n" { return CR; }
 
+// 자연수 혹은 소수를 찾아내는 lex문법
 ([0-9]+)|([0-9]*"."[0-9]+) {
     double temp;
     sscanf(yytext, "%lf", &temp);
     yylval.double_val = temp;
     return NUMBER;
 }
-[\t ]+ ;
-. return EOF;
+[\t ]+ ;          // 공백을 만나면 아무런 행동을 하지 않음을 명시
+. return EOF;     // 숫자, 수식 외의 단어를 만나면 강제 종료
 %%
 ```
 
