@@ -88,6 +88,7 @@ left와 right는 결합방향을 정의.
 %union에서 value types를 정의했을 때는 반드시 type에 명시해줘야 함.
 
 * 그 외...
+
 이 외에도 다양한 Declaration이 존재.
 
 http://www.gnu.org/software/bison/manual/html_node/Declarations.html#Declarations
@@ -146,6 +147,7 @@ Bison parser는 'yy'나 'YY'로 시작되는 매크로, 식별자를 가진다. 
 
 ###C-language Interface
 C언어의 함수로 미리 정의된 함수는 아래와 같이 다양하게 있다. 주요한 함수를 먼저 설명하면,
+
 1. Parser Function으로 yyparse로 선언된 함수가 있다.
 
 `Function int yyparse(void)`
