@@ -148,7 +148,7 @@ Bison parser는 'yy'나 'YY'로 시작되는 매크로, 식별자를 가진다. 
 ###C-language Interface
 C언어의 함수로 미리 정의된 함수는 아래와 같이 다양하게 있다. 주요한 함수를 먼저 설명하면,
 
-1. Parser Function으로 yyparse로 선언된 함수가 있다.
+  1. Parser Function으로 yyparse로 선언된 함수가 있다.
 
 `Function int yyparse(void)`
 
@@ -163,7 +163,7 @@ main() {
 }
 ```
 
-2. yylex()
+  2. yylex()
 yylex는 lexical analyzer 함수이다. yylex의 역할은 input stream으로 부터 들어온 토큰을 알아보고, parser에 넘기는 역할을 한다.
 만약 yylex를 사용하기 위해서 bison의 -d 옵션을 통해서 헤더파일을 분리시켜 파일을 생성할 수 있다.
 이때 헤더파일의 이름은 `'name.tab.h'` 와 같은 이름으로 생성되며, lex파일에서 정의하여 bison과 flex간 의사소통을 할수 있다.
@@ -177,7 +177,7 @@ yylex는 #define형태로 생성된 Bison Declaration들의 토큰 코드번호�
     lex_rules2 {return 10;}  /* 숫자를 리턴가능 하지만 좋은 방식은 아님 */
 ```
 
-3. yyerror()
+  3. yyerror()
 yyerror는 토큰을 읽어들일 때 syntax error를 발견해낸다. syntax error가 발생하면 yyparse에 의해서 에러발생한 토큰을 넘겨받으면서 yyerror가 호출된다.
 
     ex)
