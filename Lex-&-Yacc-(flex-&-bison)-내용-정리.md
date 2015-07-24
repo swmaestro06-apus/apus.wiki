@@ -303,4 +303,110 @@ yyless(int n) / 이 함수는 판독 토큰의 'n' 문자를 제외한 모든 �
 yyless(int n) / 이 함수는 판독 토큰의 'n' 문자를 제외한 모든 것을 밀어낸다. 
 yymore()      / 이 함수는 Lexer에게 현재의 토큰에 다음 토큰을 부가하도록 지시한다.
 ```
-수정중...
+##Lex와 Bison읋 연동한 계산기 예제
+###simple.y
+
+```c++
+%{
+#include <stdio.h>
+#include <stdlib.h>
+%}
+%union {
+    double double_val;
+}
+%token<double_val> NUMBER
+%left ADD SUB
+%left MUL DIV
+%left OPEN CLOSE
+%token CR
+%type<double_val> expression primary_expression
+%%
+line_list
+    :line
+    |line_list line
+    ;
+line
+    :expression CR { printf(" =  %lf\n", $1); }
+    | CR
+    ;
+expression
+    :primary_expression
+    |expression ADD expression { $$ = $1 + $3; }
+    |expression SUB expression { $$ = $1 - $3; }
+    |expression MUL expression { $$ = $1 * $3; }
+    |expression DIV expression { $$ = $1 / $3; }
+    ;
+primary_expression
+    :NUMBER
+    | OPEN expression CLOSE { $$ = $2; }
+    ;
+%%
+int yyerror(char const *str) {
+    extern char *yytext;
+    fprintf(stderr, "parser error near %s\n", yytext);
+    return 0;
+}
+
+int main(void) {
+    extern int yyparse(void);
+    extern FILE *yyin;
+
+    yyin = stdin;
+    if(yyparse()) {
+        fprintf(stderr, "Error!\n");
+        exit(1);
+    }
+}
+```
+
+###simple.l
+```c++
+
+%{
+#include <stdio.h>
+#include "y.tab.h"
+
+int yywrap(void) {
+    return 1;
+}
+%}
+%%
+"+"  { return ADD; }
+"-"  { return SUB; }
+"*"  { return MUL; }
+"/"  { return DIV; }
+"("  { return OPEN; }
+")"  { return CLOSE; }
+"\n" { return CR; }
+
+([0-9]+)|([0-9]*"."[0-9]+) {
+    double temp;
+    sscanf(yytext, "%lf", &temp);
+    yylval.double_val = temp;
+    return NUMBER;
+}
+[\t ]+ ;
+. return EOF;
+%%
+```
+
+###Makefile
+```c++
+
+LEX = lex
+YACC = yacc -d
+
+CC = cc
+
+simple_cal: y.tab.o lex.yy.o
+	$(CC) -o simple_cal y.tab.o lex.yy.o -ll -lm
+
+lex.yy.o: lex.yy.c y.tab.h
+
+y.tab.c y.tab.h: simple_cal.y
+	$(YACC) -v simple_cal.y
+lex.yy.c: simple_cal.l
+	$(LEX) simple_cal.l
+clean:
+	-rm -f *.o lex.yy.c *.tab.* simple_cal *.output
+```
