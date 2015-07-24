@@ -1,7 +1,16 @@
 # 데이터 정의 및 action에 대한 spec 정리
 
 ## 기본 데이터 타입
-u8, u16, u32, u64, s8, s16, s32, s64, c8, c16, c32, str8, str16, str32, str
+unsigned integer : u8, u16, u32, u64 
+
+signed integer : s8, s16, s32, s64
+
+character : c8, c16, c32
+
+string : str8, str16, str32, str
+
+floating point real : f32, f64
+
 
 ## 복합 데이터 타입
 struct, union, array
