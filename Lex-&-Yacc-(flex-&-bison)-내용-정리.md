@@ -303,7 +303,7 @@ yyless(int n) / 이 함수는 판독 토큰의 'n' 문자를 제외한 모든 �
 yyless(int n) / 이 함수는 판독 토큰의 'n' 문자를 제외한 모든 것을 밀어낸다. 
 yymore()      / 이 함수는 Lexer에게 현재의 토큰에 다음 토큰을 부가하도록 지시한다.
 ```
-##Lex와 Bison을 연동한 계산기 예제
+##Lex, Bison 계산기 예제
 ###simple_cal.y
 
 ```c++
