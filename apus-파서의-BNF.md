@@ -129,7 +129,7 @@ expression_stmt :
 
 assignment_stmt :
 
-    left_expression '=' expression
+    ID '=' expression
     ;
 
 exit_stmt :
