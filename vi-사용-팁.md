@@ -16,6 +16,8 @@ set expandtab // change tap to space
 highlight OverLength ctermbg=red ctermfg=white guibg=#592929
 match OverLength /\%81v.\+/
 ```
+※ 주의해야 할 점. set expandtab은 tab대신 스페이스바를 사용하도록 만들기 때문에,  
+Makefile에서 반드시 tab을 사용해야 될 경우에는 이 부분에 주석처리(")한 후에 vim을 사용할 것!
 
 # .vim과 같이 사용하면 좋을 프로그램들
 ## ctags
