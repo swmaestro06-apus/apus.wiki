@@ -12,6 +12,9 @@ set ci        // c indent style
 set ai        // auto indent style
 set ts=4      // tap space = 4
 set expandtab // change tap to space
+// 80줄 넘어가면 빨간색으로 표시해줌.
+highlight OverLength ctermbg=red ctermfg=white guibg=#592929
+match OverLength /\%81v.\+/
 ```
 
 # .vim과 같이 사용하면 좋을 프로그램들
