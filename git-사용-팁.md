@@ -39,6 +39,10 @@
 
     git reflog
 
+### 임의의 커밋 반영하기
+
+    git cherry-pick <commit id>
+
 # 브랜치 다루기
 ### 브랜치 확인하기
 
