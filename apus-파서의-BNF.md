@@ -1,24 +1,40 @@
-```
 program -> declaration_list
-declartion_list -> declaration declaration_list | declaration  
+
+declartion_list -> declaration declaration_list | declaration 
+ 
 declaration → data_declaration | action_declaration
+
 data_declaration -> struct_union_type ID block_start member_declaration_list '}'  
+
 struct_union_type -> STRUCT | UNION
+
 block_start -> '{' | CR '{'
+
 member_declaration_list -> member_declaration | member_declaration member_declaration_list  
+
 member_declaration -> type_specifier ID | type_specifier ID '=' expr | type_specifier array
 
+
 action_declaration -> block_stmt | if_stmt | for_stmt | jump_stmt | expression_stmt | exit_stmt | var_decl_stmt
+
 block_stmt -> block_start action_declaration_list '}'
+
 action_declaration_list -> action_declaration | action_declaration action_declaration_list
+
 if_stmt -> IF '(' expr ')' block_stmt
+
 for_stmt -> FOR '(' expr_opt ';' expr_opt ';' expr_opt ')' block_stmt
+
 expr_opt -> /* empty */ | expr
+
 jump_stmt -> BREAK | CONTINUE | RETURN expr_opt
+
 expr_stmt -> expr
+
 exit_stmt -> EXIT
+
 var_decl_stmt -> VAR member_declaration  
-```
+
 
  - function_decl 위치 (action ?)
  - CR or ;
