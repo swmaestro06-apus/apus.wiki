@@ -1,4 +1,4 @@
-
+```
 program -> declaration_list
 declartion_list -> declaration declaration_list | declaration  
 declaration → data_declaration | action_declaration
@@ -18,7 +18,7 @@ jump_stmt -> BREAK | CONTINUE | RETURN expr_opt
 expr_stmt -> expr
 exit_stmt -> EXIT
 var_decl_stmt -> VAR member_declaration  
-
+```
 
  - function_decl 위치 (action ?)
  - CR or ;
