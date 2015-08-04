@@ -1,39 +1,24 @@
 
-program->declaration-list  
-declartion-list -> declaration declaration-list | declaration  
-declaration → data-declaration | action-declaration (action-declartion에 대한 BNF는 아직 작성되지 않음)  
-data-declartion -> union-declaration | struct-declaration  
-union-declaration -> "union" ID { local-declaration-list }  
-struct-declaration -> "struct" ID { local-declaration-list }  
-local-declaration-list -> local-declaration local-declaration-list | local-declaration  
-local-declaration -> type-specifier ID | type-specifier [ num ] ID  
-type-specifier -> u8 | u16 | u32 | u64 | s8 | s16 | s32 | s64 | f32 | f64 | c8 | c16 | c32 | str8 | str16 | str32  
-... (더 채워야 함)  
-
-   #####수정사항
-
-program -> data_decl_list | action_decl_list
-
-data_decl_list -> /* empty */ | data_decl | data_decl data_decl_list
-data_decl -> struct_union_type ID block_start member_decl_list '}'
+program -> declaration_list
+declartion_list -> declaration declaration_list | declaration  
+declaration → data_declaration | action_declaration
+data_declaration -> struct_union_type ID block_start member_declaration_list '}'  
 struct_union_type -> STRUCT | UNION
 block_start -> '{' | CR '{'
-member_decl_list -> member_decl | member_decl member_decl_list
-member_decl -> type_spec ID | type_spec ID '=' expr | type_sepc array
+member_declaration_list -> member_declaration | member_declaration member_declaration_list  
+member_declaration -> type_specifier ID | type_specifier ID '=' expr | type_specifier array
 
----------------
-
-action_decl_list -> /* empty */ | action_decl | action_decl action_decl_list
-action_decl -> block_stmt | if_stmt | for_stmt | jump_stmt | expr_stmt | exit_stmt | var_decl_stmt
-block_stmt -> block_start action_decl_list_opt '}'
+action_declaration -> block_stmt | if_stmt | for_stmt | jump_stmt | expression_stmt | exit_stmt | var_decl_stmt
+block_stmt -> block_start action_declaration_list '}'
+action_declaration_list -> action_declaration | action_declaration action_declaration_list
 if_stmt -> IF '(' expr ')' block_stmt
 for_stmt -> FOR '(' expr_opt ';' expr_opt ';' expr_opt ')' block_stmt
 expr_opt -> /* empty */ | expr
-jump_stmt -> BREAK CR | CONTINUE CR | RETURN expire_opt CR
-expr_stmt -> expr CR
-exit_stmt -> EXIT CR
+jump_stmt -> BREAK | CONTINUE | RETURN expr_opt
+expr_stmt -> expr
+exit_stmt -> EXIT
+var_decl_stmt -> VAR member_declaration  
 
----------------
 
  - function_decl 위치 (action ?)
  - CR or ;
