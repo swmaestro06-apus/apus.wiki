@@ -17,7 +17,7 @@ member_declaration -> type_specifier ID | type_specifier ID '=' expr | type_spec
 
 action_declaration -> block_stmt | if_stmt | for_stmt | jump_stmt | expression_stmt | exit_stmt | var_decl_stmt
 
-block_stmt -> block_start action_declaration_list '}'
+block_stmt -> block_start '}' | block_start action_declaration_list '}'
 
 action_declaration_list -> action_declaration | action_declaration action_declaration_list
 
@@ -55,12 +55,8 @@ declaration_list :
 declaration : 
 
     data_declaration
-    | action_declaration_list
+    | action_declaration
     ;
-
-action_declaration_list :
-    action_declaration
-    | action_declaration action_declaration_list
 
 data_declaration :
 
