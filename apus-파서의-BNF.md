@@ -13,6 +13,7 @@ type-specifier -> u8 | u16 | u32 | u64 | s8 | s16 | s32 | s64 | f32 | f64 | c8 |
    #####수정사항
 
 program -> data_decl_list | action_decl_list
+
 data_decl_list -> /* empty */ | data_decl | data_decl data_decl_list
 data_decl -> struct_union_type ID block_start member_decl_list '}'
 struct_union_type -> STRUCT | UNION
