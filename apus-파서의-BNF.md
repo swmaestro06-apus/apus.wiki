@@ -13,22 +13,39 @@ type-specifier -> u8 | u16 | u32 | u64 | s8 | s16 | s32 | s64 | f32 | f64 | c8 |
   -- 수정사항
 
 program -> data_decl_list | action_decl_list
+
 data_decl_list -> /* empty */ | data_decl | data_decl data_decl_list
+
 data_decl -> struct_union_type ID block_start member_decl_list '}'
+
 struct_union_type -> STRUCT | UNION
+
 block_start -> '{' | CR '{'
+
 member_decl_list -> member_decl | member_decl member_decl_list
+
 member_decl -> type_spec ID | type_spec ID '=' expr | type_sepc array
+
 ============
+
 action_decl_list -> /* empty */ | action_decl | action_decl action_decl_list
+
 action_decl -> block_stmt | if_stmt | for_stmt | jump_stmt | expr_stmt | exit_stmt | var_decl_stmt
+
 block_stmt -> block_start action_decl_list_opt '}'
+
 if_stmt -> IF '(' expr ')' block_stmt
+
 for_stmt -> FOR '(' expr_opt ';' expr_opt ';' expr_opt ')' block_stmt
+
 expr_opt -> /* empty */ | expr
+
 jump_stmt -> BREAK CR | CONTINUE CR | RETURN expire_opt CR
+
 expr_stmt -> expr CR
+
 exit_stmt -> EXIT CR
+
 ============
 
  - function_decl 위치 (action ?)
