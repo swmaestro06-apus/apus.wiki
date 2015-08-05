@@ -39,6 +39,7 @@ var_decl_stmt -> VAR member_declaration
  - function_decl 위치 (action ?)
  - CR or ;
  - 배열, 구조체(초기화) 상수 expression내에 포함
+ - type_spec 에 ID 외에도 STRUCT UNION 추가?
 
 ### 진행상황
 program :
