@@ -14,7 +14,7 @@ member_declaration_list -> member_declaration | member_declaration member_declar
 
 member_declaration -> type_specifier ID | type_specifier ID '=' expr | type_specifier array
 
-
+.
 
 action_declaration -> block_stmt | if_stmt | for_stmt | jump_stmt | expression_stmt | exit_stmt | var_decl_stmt
 
