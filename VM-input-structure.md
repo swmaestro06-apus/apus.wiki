@@ -211,6 +211,8 @@ class Value {
 
 모든 변수가 가지고 있는 속성인 타입과, 크기 (8? 16? 32? 64?)를 가지고 있는 부모 클래스 입니다. 예를들어 Signed 값에 대해선 다음과 같은 클래스를 파생시킬 수 있습니다.
 
+기본 단일 타입(Signed, Unsigned, ... ) 뿐만이 아니라 Array, UserData(struct, union)에 대응하는 Value클래스도 마련되어야 합니다.
+
 ```C++
 class SignedValue : public Value {
     public:
@@ -240,13 +242,84 @@ class SignedValue : public Value {
 
 만약 변수의 값을 참조한다면 아래 심볼테이블의 인덱스 정도를 가지고 있는게 괜찮지 않을까 싶네요.
 
-##2. Symbol Table
-Yacc(Bison)에서 semantic 검사를 할때, 그리고 VM이 돌아가면서 변수를 참조할때 필요한 자료구조가 바로 심볼 테이블 입니다. 변수의 이름을 Key삼아 변수에 대한 정보를 찾을 수 있는 자료구조가 되어야 합니다.
+#### Calculation
+##### 'Operate' functions
 
-각 블록마다 하나씩 심볼테이블을 가지고 있게 합니다.
+`Expression`이 의미하는 값을 계산해내기 위해, 지금까지는 `Expression::Evaluate`함수 내부에서 `Expression::type_`에 따라`Value::OperationADD`, `Value::OperationSUB`등 타입에 맞는 `Value`의 멤버 함수를 불러주는 형태를 취했습니다. 계산을 이런식으로 한다면 `Value`클래스에서는 스크립트가 지원하는 모든 연산에 대한 멤버 함수를 제공해야 하고 (수십개쯤 됩니다), 각각의 멤버함수는 Value가 가질 수 있는 모든 타입에 대한 경우를 생각해서 구현되어 있어야 합니다. 예를 들면,
+```c++
+std::shared_ptr<Value> SignedIntValue::OperateADD(const std::shared_ptr<Value> &right) const {
 
-| ID     | TYPE     | Location | value (pointer) |
-| ------ | -------- | -------- | ----- |
-| x      | variable | 1        | ..... |
-| header | userdata | 2        | ..... |
-| print  | function | 3        | ..... |
+        switch (right->getType()) {
+
+            case Signed: {
+
+                int64_t value = value_ + dynamic_cast<SignedIntValue *>(right.get())->getValue();
+                int     right_size = right->getSize();
+                int     size = size_ > right_size ? size_ : right_size;
+
+                return std::make_shared<SignedIntValue>(value, size);
+            }
+            default:
+                return nullptr;
+        }
+    }
+```
+위 함수는 단순히 정수값과 정수값을 더하는 경우에 대한 구현만 되어있습니다. 다른 타입에 대한 대응은 하지도 않았지만 길이가 꽤나 길죠. 단순히 정수형에 대한 사칙연산만 구현하기 위해 100줄 정도를 기술해야 했습니다. 따라서 다음과 같은 대안을 적용하기로 했습니다.
+
+##### Promote
+'연산'은 단순히 같은 타입에서만 가능합니다. (예: U8과 U32는 다른 타입입니다) 연산을 수행하기 전에, 다른 피연산자를 참고해서 동등한 타입으로 자신의 타입을 (혹은 둘 다) 승격시킵니다. 예를들어 U8의 a와 U32의 b를 더해봅시다. a에서 b를 봤을때 U32가 더 포괄적인 타입입니다. 따라서 a를 U32형으로 승격시켜서 a'를 만듭니다. b에서 a를 봤을때 타입이 바뀔 필요가 없습니다. U32가 U8을 포함하기 때문이죠. b'를 만들되 딱히 다른일을 하진 않고 그냥 b를 가리킵니다. 이러고 나면 a'와 b'는 같은 타입이 되었죠. 이 둘을 더합니다.
+
+위 내용을 코드로 만들면 다음과 같을것 같네요
+
+```c++
+apus::Value* a2 = a.Promote(b);
+apus::Value* b2 = b.Promote(a);
+
+return (a2.Add(b2));
+```
+
+이때 서로 승격 불가능한 타입이거나, 승격이 되더라도 논리적으로 연산이 불가능한 경우 nullptr를 반환하게 해주도록 합니다. 
+
+
+##2. Tables
+위의 AST와 같이 VM에 넣어줄 몇가지 테이블이 필요합니다. 사용자가 미리 정의한 struct, union에 대한 정보를 담을 **Data Type Table**, 로직 내부에 선언한 변수들에 대한 정보를 넣어줄 **Variable Table**, 그리고 사용자가 정의한 함수에 대한 정보를 담을 **Function Table**입니다. 
+
+Statement들을 실행하다가 데이터 타입, 변수, 함수에 대한 정보가 필요할 때 각각의 테이블을 참조해서 관련 정보를 얻어올 수 있습니다.
+
+~~Yacc(Bison)에서 semantic 검사를 할때, 그리고 VM이 돌아가면서 변수를 참조할때 필요한 자료구조가 바로 심볼 테이블 입니다. 변수의 이름을 Key삼아 변수에 대한 정보를 찾을 수 있는 자료구조가 되어야 합니다.~~
+
+더 이상 Semantic 검사를 Yacc(Bison)에서 실행하지 않습니다. 런타임에 잘못된 ID를 참조하거나 하면, 런타임 오류를 일으킵니다.
+
+### Data Type Table
+struct, union을 통해 사용자가 정의한 데이터 타입에 대한 정보를 담을 테이블 입니다. **Type**들을 가지고 있게 됩니다.
+
+#### Type
+ - name 
+ - size
+ - list<field>
+  - name
+  - type
+  - offset
+
+### Variable Table
+Statement들을 실행시켜 나가면서 중간중간에 선언된 변수들을 모아놓는 테이블 입니다. 각 블록마다 하나씩 변수 테이블을 가지고 있습니다. 
+
+변수 테이블에서 특정 변수를 찾을때는 가장 말단에 있는 테이블부터 검색한 다음, 찾기에 실패하면 부모 테이블로 점점 올라가면서 검색합니다.
+ 
+#### Variable
+ - name
+ - type
+ - value
+ - parent
+
+### Function Table
+사용자 정의 함수들을 모아놓는 테이블 입니다. 
+
+#### Function
+ - name
+ - function
+  - name
+  - arg
+   - list<Variable>
+   - return type
+
