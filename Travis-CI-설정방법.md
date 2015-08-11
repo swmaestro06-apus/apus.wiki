@@ -6,5 +6,6 @@ https://travis-ci.org
 
 기본 설정에서는 badge가 표시되지 않습니다.  
 badge를 표현하려면 README.md에 다음과 같은 코드를 추가하여야 합니다.
-
+```
 [![Build Status](https://travis-ci.org/JeongMinCha/apus.svg)](https://travis-ci.org/JeongMinCha/apus)
+```
