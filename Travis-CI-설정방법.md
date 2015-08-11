@@ -1,5 +1,8 @@
 https://travis-ci.org  
 위 홈페이지에서 (자신이 어드민 권한을 갖고 있는 저장소에 한하여) 저장소에 travis ci가 동작할 수 있도록 추가합니다.
+* travis-ci.org 접속
+* 자신의 저장소와 연동
+* My Repositories에서 +버튼을 클릭하여 연동하고자 하는 저장소에 체크를 함.
 
 그 후에 .travis.yml파일을 프로젝트 최상위에 추가하고, 커밋하고 푸쉬해서 travis CI를 사용할 수 있습니다.  
 기본 설정으로는 빌드 성공/실패 여부를 github에 설정된 메일로 메일을 보내줍니다.  
@@ -10,6 +13,8 @@ badge를 표현하려면 README.md에 다음과 같은 코드를 추가하여야
 ```
 [![Build Status](https://travis-ci.org/JeongMinCha/apus.svg)](https://travis-ci.org/JeongMinCha/apus)
 ```
+
+
 
 현재 fork를 뜬 제 계정 저장소에 travis CI를 연동해두었습니다. 아직 자동화 빌드를 어떤식으로 할지 설정을 하지 않았기 때문에 기본적인 .travis.yml 파일만 존재하여서 제대로 된 빌드가 실행되지 않고, 실패가 뜨는 상황입니다.  
 
