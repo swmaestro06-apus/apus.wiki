@@ -40,7 +40,7 @@ expression :
            }
 ```
 
-###추상 구문 트리 (AST)를 채우기 위한 방법
+###추상 구문 트리 (AST) 전달
 - C-declaration 파트
 ```c++
 ...
