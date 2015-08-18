@@ -77,7 +77,7 @@ int yyerror(ScannerContext *sctx, ParserContext* pctx, char *s) {
     ...
 }
 ```
-yyparse()함수를 호출하는 함수에서는 다음과 같이 행동하면 된다.
+- yyparse()함수를 호출하는 함수에서는 다음과 같이 행동하면 된다.
 ```c++
 ScannerContext sctx;
 ParserContext pctx;
