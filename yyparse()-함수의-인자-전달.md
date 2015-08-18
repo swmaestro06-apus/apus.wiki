@@ -42,15 +42,17 @@ expression :
 
 ###추상 구문 트리 (AST)를 채우기 위한 방법
 C-declaration 파트
+```c++
 ...
 typedef sruct _ParserContext {
     CNode* ast;
 } ParserContext;
 ...
-
+```
 이때 헤더파일에 정의된 class를 사용할 수 있다.
 
 Bison declaration 파트
+```c++
 ...
 %parse-param {
     ScannerContext* sctx
@@ -59,15 +61,16 @@ Bison declaration 파트
     ParserContext* pctx
 }
 ...
-
+```
 grammar rule에서 동작
+```c++
 ...
 start_symbol :
     rule1 { pctx->ast =  $$; }
     | rule2 { pctx->ast = $$; }
     ;
 ...
-
+```
 이때 yyerror()함수의 인자도 수정해 줘야 한다.
 ```c++
 int yyerror(ScannerContext *sctx, ParserContext* pctx, char *s) {
