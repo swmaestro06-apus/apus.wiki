@@ -41,7 +41,7 @@ expression :
 ```
 
 ###추상 구문 트리 (AST)를 채우기 위한 방법
-C-declaration 파트
+- C-declaration 파트
 ```c++
 ...
 typedef sruct _ParserContext {
@@ -51,7 +51,7 @@ typedef sruct _ParserContext {
 ```
 이때 헤더파일에 정의된 class를 사용할 수 있다.
 
-Bison declaration 파트
+- Bison declaration 파트
 ```c++
 ...
 %parse-param {
@@ -62,7 +62,7 @@ Bison declaration 파트
 }
 ...
 ```
-grammar rule에서 동작
+- grammar rule에서 동작
 ```c++
 ...
 start_symbol :
