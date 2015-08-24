@@ -4,7 +4,7 @@
 # Please see Elf64_Ehdr in /usr/include/elf.h
 #
 struct elf_hdr {
-  c8[3]  ident    = [ 'E', 'L', 'F' ]
+  c8[3]  ident       = [ 'E', 'L', 'F' ]
   u8     magic       = 0x7f
   u8     class       = 2    # 64 bit
   u8     data               # 1 = little endian, 2 = big endian
